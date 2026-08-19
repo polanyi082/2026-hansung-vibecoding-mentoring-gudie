@@ -1,0 +1,476 @@
+<title>심화 멘토링 선발 기준</title>
+<style>
+  :root {
+    --paper: #F2F4F7;
+    --card: #FFFFFF;
+    --ink: #10192B;
+    --ink-soft: #55617A;
+    --ink-faint: #8B96AA;
+    --line: #DBE1EA;
+    --navy: #123A7A;
+    --navy-bright: #1F5AC0;
+    --signal: #B26A0C;
+    --signal-bg: #FBF1DF;
+    --rail: #0C1C36;
+    --rail-ink: #E6EDF9;
+    --rail-soft: #93A9CC;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0B111C;
+      --card: #131C2B;
+      --ink: #E8EDF6;
+      --ink-soft: #A3AFC4;
+      --ink-faint: #6E7B92;
+      --line: #253247;
+      --navy: #7FA9F0;
+      --navy-bright: #9CC0FF;
+      --signal: #E3A94E;
+      --signal-bg: #2A2013;
+      --rail: #08101D;
+      --rail-ink: #E8EDF6;
+      --rail-soft: #8398BA;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0B111C;
+    --card: #131C2B;
+    --ink: #E8EDF6;
+    --ink-soft: #A3AFC4;
+    --ink-faint: #6E7B92;
+    --line: #253247;
+    --navy: #7FA9F0;
+    --navy-bright: #9CC0FF;
+    --signal: #E3A94E;
+    --signal-bg: #2A2013;
+    --rail: #08101D;
+    --rail-ink: #E8EDF6;
+    --rail-soft: #8398BA;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 48px) 64px;
+  }
+
+  /* ── 머리말 ─────────────────────────────── */
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5.4vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 18px 0 0;
+    max-width: 34em;
+    font-size: clamp(16px, 2.1vw, 19px);
+    color: var(--ink-soft);
+  }
+
+  .rule {
+    height: 3px;
+    margin: clamp(28px, 4vw, 44px) 0;
+    background: linear-gradient(90deg, var(--navy) 0 22%, var(--line) 22%);
+  }
+
+  /* ── 요약 정보 ──────────────────────────── */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .fact {
+    background: var(--card);
+    padding: 20px 22px;
+  }
+
+  .fact dt {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  .fact dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fact dd small {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    letter-spacing: 0;
+  }
+
+  /* ── 본문 레이아웃 ──────────────────────── */
+  .layout {
+    display: grid;
+    gap: clamp(24px, 4vw, 48px);
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 218px minmax(0, 1fr); align-items: start; }
+    .toc { position: sticky; top: 32px; }
+  }
+
+  .toc {
+    border-left: 2px solid var(--line);
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .toc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--ink-faint);
+  }
+
+  .toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    border-radius: 3px;
+  }
+
+  .toc a b {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--navy);
+  }
+
+  .toc a:hover { color: var(--ink); }
+  .toc a:focus-visible { outline: 2px solid var(--navy-bright); outline-offset: 4px; }
+
+  .sections { display: flex; flex-direction: column; gap: clamp(24px, 3.5vw, 36px); }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(24px, 3.6vw, 40px);
+    scroll-margin-top: 24px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--card);
+    background: var(--navy);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    margin: 0 0 26px;
+    font-size: clamp(21px, 3vw, 28px);
+    line-height: 1.35;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  .points { display: flex; flex-direction: column; gap: 26px; margin: 0; padding: 0; }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: clamp(16.5px, 2.2vw, 18px);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  h3::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 10px;
+    vertical-align: 2px;
+    background: var(--navy-bright);
+  }
+
+  .points p {
+    margin: 0;
+    padding-left: 17px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    max-width: 62ch;
+  }
+
+  .points p + p { margin-top: 10px; }
+
+  /* ── 예시·강조 ──────────────────────────── */
+  .examples {
+    list-style: none;
+    margin: 12px 0 0 17px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .examples li {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--signal);
+    background: var(--signal-bg);
+    border: 1px solid color-mix(in srgb, var(--signal) 32%, transparent);
+    border-radius: 999px;
+    padding: 4px 13px;
+  }
+
+  .note {
+    margin-left: 17px;
+    margin-top: 12px;
+    border-left: 3px solid var(--signal);
+    background: var(--signal-bg);
+    padding: 12px 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .flow {
+    margin: 12px 0 0 17px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .flow span {
+    background: color-mix(in srgb, var(--navy) 10%, transparent);
+    color: var(--navy);
+    padding: 5px 13px;
+    border-radius: 3px;
+  }
+
+  .flow i { color: var(--ink-faint); font-style: normal; }
+
+  /* ── 마무리 ─────────────────────────────── */
+  .closing {
+    margin-top: clamp(32px, 5vw, 56px);
+    background: var(--rail);
+    color: var(--rail-ink);
+    border-radius: 4px;
+    padding: clamp(26px, 4vw, 40px);
+  }
+
+  .closing h2 { margin-bottom: 10px; color: var(--rail-ink); }
+  .closing p { margin: 0; color: var(--rail-soft); max-width: 56ch; font-size: 15.5px; }
+
+  .closing .flow { margin-left: 0; margin-top: 22px; }
+  .closing .flow span { background: rgba(255, 255, 255, .1); color: var(--rail-ink); }
+  .closing .flow i { color: var(--rail-soft); }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Hansung Univ. · AI Vibe Coding</p>
+    <h1>심화 1:1 멘토링<br>선발 기준 안내</h1>
+    <p class="lead">
+      심화 멘토링은 전체 신청자 중 20명만 별도 선발합니다. 지원서는 아래 세 문항으로 평가하며,
+      모든 문항의 판단 기준은 <strong>구체성</strong>입니다.
+    </p>
+  </header>
+
+  <div class="rule"></div>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>기초 과정</dt>
+      <dd>8월 26일 (화)<small>18:00 ~ 21:00</small></dd>
+    </div>
+    <div class="fact">
+      <dt>심화 선발 인원</dt>
+      <dd>20명<small>전체 신청자 중 별도 선발</small></dd>
+    </div>
+    <div class="fact">
+      <dt>멘토링 방식</dt>
+      <dd>1:1 협의<small>1시간 × 2회</small></dd>
+    </div>
+  </dl>
+
+  <div class="layout">
+    <nav class="toc" aria-label="문항 목록">
+      <p class="toc-title">평가 문항</p>
+      <a href="#q1"><b>문항 1</b>희망기업, 직무 및 아이디어의 구체성</a>
+      <a href="#q2"><b>문항 2</b>희망직무 관련 바이브코딩 활용방안</a>
+      <a href="#q3"><b>문항 3</b>참여의지</a>
+    </nav>
+
+    <div class="sections">
+      <section id="q1">
+        <span class="tag">문항 1</span>
+        <h2>희망기업, 직무 및 아이디어의 구체성</h2>
+        <div class="points">
+          <div>
+            <h3>지원 분야 명시</h3>
+            <p>
+              포스터에 안내된 모집 직무(IT 풀스택 / 마케팅 / 금융·회계 / 기타) 중 본인이 목표로 하는
+              구체적인 직무와 기업군을 설정하여 답변을 시작합니다.
+            </p>
+          </div>
+          <div>
+            <h3>실무적 문제 정의</h3>
+            <p>
+              희망 직무에서 실제로 겪을 수 있는 비효율, 또는 바이브코딩으로 해결하고 싶은 구체적인
+              ‘문제 상황’을 제시합니다.
+            </p>
+          </div>
+          <div>
+            <h3>뾰족한 아이디어 제안</h3>
+            <p>
+              막연히 “업무 자동화 프로그램을 만들고 싶다”가 아닌, 실무에 즉시 적용 가능한 수준까지
+              좁힌 아이디어를 작성해야 선발 확률이 높아집니다.
+            </p>
+            <ul class="examples">
+              <li>마케팅 키워드 데이터 수집 자동화</li>
+              <li>회계 엑셀 데이터 오류 검증 스크립트</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="q2">
+        <span class="tag">문항 2</span>
+        <h2>희망직무 관련 바이브코딩 활용방안</h2>
+        <div class="points">
+          <div>
+            <h3>과정의 논리적 기획</h3>
+            <p>
+              전문적인 코딩 지식이 없더라도, 본인의 아이디어를 AI로 어떻게 구현할 것인지 작동 과정을
+              논리적으로 기획하여 작성합니다.
+            </p>
+            <div class="flow">
+              <span>데이터 입력</span><i>→</i>
+              <span>AI 프롬프팅</span><i>→</i>
+              <span>자동 분류</span><i>→</i>
+              <span>결과 출력</span>
+            </div>
+          </div>
+          <div>
+            <h3>실무 적용 기대효과</h3>
+            <p>
+              본 심화 멘토링은 실무 수준의 복잡한 문제 해결을 목표로 합니다. 구현된 결과물이 실제
+              현업에 도입되었을 때 시간 단축, 비용 절감 등 어떤 긍정적인 효과를 낼 수 있는지 구체적인
+              활용 방안을 포함합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="q3">
+        <span class="tag">문항 3</span>
+        <h2>참여의지</h2>
+        <div class="points">
+          <div>
+            <h3>제한된 기회에 대한 책임감</h3>
+            <p>
+              기초 과정(8월 26일 18:00~21:00)과 달리 심화 멘토링은 전체 신청자 중 20명만 별도 선발되는
+              과정입니다. 멘토와의 1:1 협의 시간(1시간씩 2회) 외에도 스스로 개인 시간을 투자해 결과물을
+              완성하겠다는 명확한 목표 의식을 어필합니다.
+            </p>
+          </div>
+          <div>
+            <h3>학습 환경 준비 자세</h3>
+            <p>
+              최상의 멘토링 시너지와 끊김 없는 실습을 위해 포스터에서 권장한 AI 서비스의 유료 계정을
+              적극적으로 활용할 의향이 있음을 언급하면 높은 참여 의지로 평가받을 수 있습니다.
+            </p>
+            <ul class="examples">
+              <li>Cursor AI</li>
+              <li>Claude</li>
+              <li>ChatGPT</li>
+              <li>Codex</li>
+            </ul>
+            <p class="note">권장 AI 서비스 4종 중 <strong>1개</strong>를 선택해 준비하면 됩니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="closing">
+    <h2>작성 순서 요약</h2>
+    <p>
+      세 문항 모두 ‘구체성’이 핵심입니다. 아래 순서로 한 줄기를 잡으면 문항 간 내용이 자연스럽게
+      연결됩니다.
+    </p>
+    <div class="flow">
+      <span>목표 직무·기업</span><i>→</i>
+      <span>실무 문제</span><i>→</i>
+      <span>해결 아이디어</span><i>→</i>
+      <span>구현 과정</span><i>→</i>
+      <span>기대효과</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>한성대학교 AI 바이브코딩</span>
+    <span>심화 1:1 멘토링 선발 기준 안내</span>
+  </footer>
+</div>
